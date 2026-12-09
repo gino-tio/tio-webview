@@ -171,6 +171,59 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 }
 @media (max-width:900px){ .nfc-flow{grid-template-columns:1fr 1fr} .route-grid{grid-template-columns:1fr} }
 @media (max-width:520px){ .arch{grid-template-columns:1fr} .nfc-flow{grid-template-columns:1fr} .hint{display:none} }
+/* Wiring step-by-step guide */
+.wire-controls{position:sticky;top:8px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px 12px;margin:0 0 14px}
+.wire-nav{display:flex;align-items:center;gap:10px}
+.wire-nav .btn{min-height:46px;padding:8px 18px;font-size:15.5px;flex:none}
+.wire-nav .btn:disabled{opacity:.4;cursor:default}
+.wire-count{flex:1;text-align:center;min-width:0}
+.wire-count b{display:block;font-size:16.5px;line-height:1.3}
+.wire-count span{color:var(--muted);font-size:13px;font-family:"JetBrains Mono",monospace}
+.wire-nums{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.wire-num{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:900;font-size:15.5px;padding:0}
+.wire-num[aria-current="true"]{border-color:var(--ink);transform:scale(1.14);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.wire-step-card{padding:18px}
+.wire-chip{display:inline-block;color:#fff;font-weight:900;font-size:13.5px;border-radius:999px;padding:3px 13px;margin-bottom:8px}
+.wire-step-card h3{margin:0 0 12px;font-size:22px;line-height:1.3}
+.ft{display:grid;grid-template-columns:64px 1fr;gap:7px 10px;align-items:start;margin:0 0 14px;font-size:16px}
+.ft dt{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:12.5px;color:#fff;background:var(--teal);border-radius:6px;text-align:center;padding:3px 0;margin-top:2px}
+.ft dt.to{background:var(--coral)}
+.ft dd{margin:0;font-weight:700;line-height:1.45}
+.wire-how,.wire-check{font-size:15.5px;margin:0 0 12px;line-height:1.6}
+.wire-how b,.wire-check b{color:var(--teal-deep)}
+.wire-check{background:var(--chip);border-radius:12px;padding:11px 14px}
+.wire-warn{background:#c22f2f;color:#fff;font-weight:700;border-radius:12px;padding:11px 14px;font-size:15.5px;margin:0 0 12px;line-height:1.55}
+.wire-checklist{margin:0 0 14px;padding-left:22px;font-size:16px;font-weight:700;line-height:1.75}
+.show3d{width:100%;min-height:46px}
+.wire-card svg text{font-family:"Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wire-card .halo{fill:none;stroke:var(--panel);stroke-width:11;stroke-linecap:round}
+.wire-card .line{fill:none;stroke-width:5.5;stroke-linecap:round}
+.wire-card .wire,.wire-card .ep,.wire-card .badge{transition:opacity .25s ease}
+.wire-card svg[data-step="1"] .wire:not(.w1),.wire-card svg[data-step="1"] .ep:not(.e1),.wire-card svg[data-step="1"] .badge:not(.b1),
+.wire-card svg[data-step="2"] .wire:not(.w2),.wire-card svg[data-step="2"] .ep:not(.e2),.wire-card svg[data-step="2"] .badge:not(.b2),
+.wire-card svg[data-step="3"] .wire:not(.w3),.wire-card svg[data-step="3"] .ep:not(.e3),.wire-card svg[data-step="3"] .badge:not(.b3),
+.wire-card svg[data-step="4"] .wire:not(.w4),.wire-card svg[data-step="4"] .ep:not(.e4),.wire-card svg[data-step="4"] .badge:not(.b4),
+.wire-card svg[data-step="5"] .wire:not(.w5),.wire-card svg[data-step="5"] .ep:not(.e5),.wire-card svg[data-step="5"] .badge:not(.b5){opacity:.12}
+.wire-card svg[data-step="1"] .w1 .line,.wire-card svg[data-step="2"] .w2 .line,.wire-card svg[data-step="3"] .w3 .line,
+.wire-card svg[data-step="4"] .w4 .line,.wire-card svg[data-step="5"] .w5 .line{stroke-width:8}
+.wire-card .x3v{opacity:0;transition:opacity .25s ease}
+.wire-card svg[data-step="2"] .x3v,.wire-card svg[data-step="6"] .x3v{opacity:1}
+.wire-card .switch-box{stroke:transparent;stroke-width:3}
+.wire-card svg[data-step="6"] .switch-box{stroke:#2e8b57}
+.wire-lbl{font-size:11px;padding:2px 7px}
+.wire-badge{width:21px;height:21px;border-radius:50%;color:#fff;font-size:12.5px;font-weight:900;line-height:21px;text-align:center;transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 2px 7px rgba(0,0,0,.35);padding:0}
+.wire-badge::after{display:none}
+@media (prefers-reduced-motion: reduce){.wire-card .wire,.wire-card .ep,.wire-card .badge,.wire-card .x3v{transition:none}}
+@media (max-width:900px){
+  .stage{height:min(74vh,640px);min-height:480px}
+  .controls{gap:6px;padding:8px 8px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .controls .btn{min-height:38px;padding:6px 12px;font-size:13.5px}
+  .slider-box{min-height:38px;padding:3px 10px}
+  .wire-grid{display:flex;flex-direction:column}
+  .wire-step-card{order:-1;width:100%}
+  .wire-card{width:100%;padding:10px}
+}
+
 </style>
 </head>
 <body>
@@ -191,7 +244,7 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <section aria-label="3D exploded model">
   <div class="stage-grid">
     <div class="stage" id="stage">
-      <div class="hint">Drag to turn · pinch or scroll to zoom · tap a part for details</div>
+      <div class="hint">Drag to turn · pinch or scroll to zoom · tap a part or a numbered wire</div>
       <div class="status" id="status">Locked · LED shows ✕</div>
       <div id="labels"></div>
       <div class="controls">
@@ -260,54 +313,93 @@ footer{margin-top:44px;color:var(--muted);font-size:13px;border-top:1px solid va
 <div class="card shop" id="shop"></div>
 <p class="note">Hong Kong price checks for the micro:bit V2 Starter Kit: <a href="https://www.price.com.hk/product.php?p=477252&amp;tr_ct=1&amp;tr_h=20503440245y19hqkoqv1wjy_1791937534838&amp;tr_pp=1&amp;tr_ref=cat_100556" target="_blank" rel="noopener">Price.com.hk (HK$185–238)</a>, <a href="https://www.smarthon.com.hk/product-page/bbc-microbit-starter-kit?variantId=e8935b51-adb5-40d5-9b6a-f1514416c839" target="_blank" rel="noopener">Smarthon (HK$172)</a>. The kit includes the board, a micro USB cable, 2 AAA batteries and a battery box. The Tower Pro SG90 servo is already bought, so it is marked “Bought” in the list above rather than priced again.</p>
 
-<h2><span class="no">04</span>Wiring</h2>
-<p class="sub">Your Tower Pro SG90 has three wires: orange, red and brown. Only three wires — but keep the power separate. The servo uses a lot of power, so give it its own battery pack, and follow the steps beside the diagram in order.</p>
+<h2><span class="no">04</span>Wiring, one wire at a time</h2>
+<p class="sub">Your Tower Pro SG90 has three wires — orange, red and brown — plus you add <b>one extra black alligator lead</b> for the shared ground. Start with <b>both battery packs switched off</b>. Press <b>Next</b> and do one step at a time: the diagram highlights only the wire for that step, and the same wire lights up in the exploded 3D model above.</p>
+<div class="wire-controls">
+  <div class="wire-nav">
+    <button class="btn" id="wirePrev" type="button">← Previous</button>
+    <div class="wire-count"><span id="wireCount">STEP 1 OF 6</span><b id="wireNavTitle">Orange wire → P0</b></div>
+    <button class="btn primary" id="wireNext" type="button">Next →</button>
+  </div>
+  <div class="wire-nums" id="wireNums" role="group" aria-label="Choose a wiring step"></div>
+</div>
 <div class="wire-grid">
   <div class="card wire-card">
-    <svg viewBox="0 0 640 360" role="img" aria-label="Wiring diagram: servo signal wire to micro:bit P0, servo powered by its own 4 AAA battery pack, shared ground, micro:bit powered by 2 AAA batteries">
-      <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5a716e"/></marker></defs>
-      <rect x="30" y="90" width="170" height="150" rx="14" fill="#1c1c22"/>
-      <text x="115" y="122" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">micro:bit V2</text>
-      <circle cx="80" cy="160" r="13" fill="none" stroke="#f2b544" stroke-width="3"/>
-      <circle cx="150" cy="160" r="13" fill="none" stroke="#f2b544" stroke-width="3"/>
-      <text x="80" y="166" text-anchor="middle" fill="#f2b544" font-size="13" font-weight="700">A</text>
-      <text x="150" y="166" text-anchor="middle" fill="#f2b544" font-size="13" font-weight="700">B</text>
-      <g fill="#e4572e"><circle cx="95" cy="195" r="3.4"/><circle cx="115" cy="195" r="3.4"/><circle cx="135" cy="195" r="3.4"/><circle cx="105" cy="210" r="3.4"/><circle cx="125" cy="210" r="3.4"/></g>
-      <text x="115" y="232" text-anchor="middle" fill="#c9d8d4" font-size="12">Edge pins: P0 · GND · 3V</text>
-      <rect x="440" y="60" width="170" height="86" rx="12" fill="#2456c8"/>
-      <text x="525" y="96" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">SG90 servo</text>
-      <text x="525" y="120" text-anchor="middle" fill="#dbe6ff" font-size="12.5">Orange = signal · Red = power · Brown = ground</text>
-      <rect x="440" y="196" width="170" height="76" rx="12" fill="#e9a13b"/>
-      <text x="525" y="228" text-anchor="middle" fill="#3a2703" font-size="16" font-weight="700">4×AAA battery pack</text>
-      <text x="525" y="250" text-anchor="middle" fill="#5c3f08" font-size="12.5">Servo only · 4.8–6V</text>
-      <rect x="30" y="282" width="170" height="62" rx="12" fill="#0e7c86"/>
-      <text x="115" y="308" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2×AAA battery box (3V)</text>
-      <text x="115" y="330" text-anchor="middle" fill="#d7f0f2" font-size="12">In the kit · battery socket</text>
-      <path d="M200 130 C 300 110, 340 92, 440 88" fill="none" stroke="#e4572e" stroke-width="4"/>
-      <text x="320" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="#e4572e">Orange wire (signal) → P0</text>
-      <path d="M525 146 L525 196" fill="none" stroke="#c22f2f" stroke-width="4"/>
-      <text x="540" y="176" font-size="13.5" font-weight="700" fill="#c22f2f">Red wire → battery pack +</text>
-      <path d="M470 146 C 470 300, 300 300, 200 215" fill="none" stroke="#6b4a2f" stroke-width="4"/>
-      <text x="330" y="292" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8a623f">Brown wire (ground) → battery pack − + micro:bit GND (shared ground)</text>
-      <path d="M115 282 L115 240" fill="none" stroke="#0e7c86" stroke-width="4" marker-end="url(#arr)"/>
-      <text x="228" y="168" font-size="13" fill="#5a716e">Alligator clips on</text>
-      <text x="228" y="186" font-size="13" fill="#5a716e">the P0 and GND holes</text>
+    <svg id="wireSvg" data-step="1" viewBox="0 0 480 512" role="img" aria-label="Wiring diagram. Step 1 orange servo wire to micro:bit P0. Step 2 red servo wire to 4 AAA pack positive. Step 3 brown servo wire to 4 AAA pack negative. Step 4 extra black lead from pack negative to micro:bit GND. Step 5 micro:bit 2 AAA holder plug into the battery socket.">
+      <!-- wires (drawn first, boxes on top of the ends) -->
+      <g class="wire w5"><path class="halo" d="M64 400 C28 372 18 300 18 150 C18 70 66 30 160 26"/><path class="line" stroke="#0e7c86" d="M64 400 C28 372 18 300 18 150 C18 70 66 30 160 26"/></g>
+      <g class="wire w4"><path class="halo" d="M412 300 C338 392 248 392 198 302 C186 268 182 238 182 208"/><path class="line" stroke="#222222" d="M412 300 C338 392 248 392 198 302 C186 268 182 238 182 208"/></g>
+      <g class="wire w1"><path class="halo" d="M324 152 C258 222 138 260 64 208"/><path class="line" stroke="#e4572e" d="M324 152 C258 222 138 260 64 208"/></g>
+      <g class="wire w2"><path class="halo" d="M378 152 C378 212 360 252 348 300"/><path class="line" stroke="#c22f2f" d="M378 152 C378 212 360 252 348 300"/></g>
+      <g class="wire w3"><path class="halo" d="M432 152 C432 214 420 256 412 300"/><path class="line" stroke="#6b4a2f" d="M432 152 C432 214 420 256 412 300"/></g>
+
+      <!-- micro:bit -->
+      <text x="120" y="16" text-anchor="middle" font-size="12.5" font-weight="700" style="fill:var(--muted)">battery socket (back)</text>
+      <rect x="138" y="24" width="44" height="14" rx="4" fill="#f5f5f5" stroke="#9aa5a2" stroke-width="1.5"/>
+      <rect x="36" y="36" width="168" height="168" rx="14" fill="#1c1c22"/>
+      <text x="120" y="68" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">micro:bit V2</text>
+      <circle cx="76" cy="118" r="16" fill="none" stroke="#f2b544" stroke-width="3"/>
+      <circle cx="164" cy="118" r="16" fill="none" stroke="#f2b544" stroke-width="3"/>
+      <text x="76" y="124" text-anchor="middle" fill="#f2b544" font-size="14" font-weight="700">A</text>
+      <text x="164" y="124" text-anchor="middle" fill="#f2b544" font-size="14" font-weight="700">B</text>
+      <g fill="#e4572e"><circle cx="104" cy="104" r="3"/><circle cx="120" cy="104" r="3"/><circle cx="136" cy="104" r="3"/><circle cx="104" cy="120" r="3"/><circle cx="136" cy="120" r="3"/><circle cx="104" cy="136" r="3"/><circle cx="120" cy="136" r="3"/><circle cx="136" cy="136" r="3"/></g>
+      <text x="64" y="188" text-anchor="middle" fill="#ffb59d" font-size="13.5" font-weight="900">P0</text>
+      <text x="94" y="188" text-anchor="middle" fill="#9db4b0" font-size="13" font-weight="700">P1</text>
+      <text x="124" y="188" text-anchor="middle" fill="#9db4b0" font-size="13" font-weight="700">P2</text>
+      <text x="152" y="188" text-anchor="middle" fill="#8a8f98" font-size="13" font-weight="700">3V</text>
+      <text x="182" y="188" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900">GND</text>
+      <circle cx="94" cy="204" r="4" fill="#e3b84e"/><circle cx="124" cy="204" r="4" fill="#e3b84e"/><circle cx="152" cy="204" r="4" fill="#e3b84e"/>
+      <g class="x3v" stroke="#c22f2f" stroke-width="3.5" stroke-linecap="round"><path d="M143 195 L161 213"/><path d="M161 195 L143 213"/></g>
+
+      <!-- SG90 servo -->
+      <rect x="292" y="36" width="172" height="116" rx="14" fill="#2456c8"/>
+      <text x="378" y="72" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="700">SG90 servo</text>
+      <text x="378" y="98" text-anchor="middle" fill="#dbe6ff" font-size="12.5">3 wires come out below</text>
+      <text x="324" y="130" text-anchor="middle" fill="#ffb59d" font-size="12.5" font-weight="900">orange</text>
+      <text x="378" y="130" text-anchor="middle" fill="#ffc4c4" font-size="12.5" font-weight="900">red</text>
+      <text x="432" y="130" text-anchor="middle" fill="#e8cdb2" font-size="12.5" font-weight="900">brown</text>
+
+      <!-- 4xAAA pack -->
+      <rect x="292" y="300" width="172" height="104" rx="14" fill="#e9a13b"/>
+      <text x="348" y="334" text-anchor="middle" fill="#c22f2f" font-size="21" font-weight="900">+</text>
+      <text x="412" y="334" text-anchor="middle" fill="#222222" font-size="21" font-weight="900">−</text>
+      <text x="378" y="360" text-anchor="middle" fill="#3a2703" font-size="17" font-weight="700">4×AAA pack</text>
+      <text x="378" y="381" text-anchor="middle" fill="#5c3f08" font-size="12.5">servo only · 4.8–6V</text>
+      <rect class="switch-box" x="352" y="388" width="52" height="14" rx="7" fill="#222222"/>
+      <text x="378" y="398.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="900">SWITCH</text>
+
+      <!-- 2xAAA holder -->
+      <rect x="36" y="400" width="168" height="88" rx="14" fill="#0e7c86"/>
+      <text x="64" y="424" text-anchor="middle" fill="#d7f0f2" font-size="11.5" font-weight="700">plug</text>
+      <text x="120" y="450" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="700">2×AAA holder</text>
+      <text x="120" y="472" text-anchor="middle" fill="#d7f0f2" font-size="12.5">micro:bit only · 3V</text>
+
+      <!-- endpoint dots -->
+      <circle class="ep e1" cx="324" cy="152" r="7" fill="#e4572e" stroke="#fff" stroke-width="2.5"/>
+      <circle class="ep e1" cx="64" cy="204" r="7.5" fill="#e4572e" stroke="#fff" stroke-width="2.5"/>
+      <circle class="ep e2" cx="378" cy="152" r="7" fill="#c22f2f" stroke="#fff" stroke-width="2.5"/>
+      <circle class="ep e2" cx="348" cy="300" r="7.5" fill="#c22f2f" stroke="#fff" stroke-width="2.5"/>
+      <circle class="ep e3" cx="432" cy="152" r="7" fill="#6b4a2f" stroke="#fff" stroke-width="2.5"/>
+      <circle class="ep e3 e4" cx="412" cy="300" r="7.5" fill="#222222" stroke="#fff" stroke-width="2.5"/>
+      <circle class="ep e4" cx="182" cy="204" r="7.5" fill="#222222" stroke="#fff" stroke-width="2.5"/>
+      <circle class="ep e5" cx="64" cy="400" r="7" fill="#0e7c86" stroke="#fff" stroke-width="2.5"/>
+      <circle class="ep e5" cx="160" cy="26" r="6" fill="#0e7c86" stroke="#fff" stroke-width="2.5"/>
+
+      <!-- numbered badges on each wire -->
+      <g class="badge b1"><circle cx="198" cy="230" r="13" fill="#e4572e" stroke="#fff" stroke-width="2.5"/><text x="198" y="235" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">1</text></g>
+      <g class="badge b2"><circle cx="370" cy="226" r="13" fill="#c22f2f" stroke="#fff" stroke-width="2.5"/><text x="370" y="231" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">2</text></g>
+      <g class="badge b3"><circle cx="428" cy="226" r="13" fill="#6b4a2f" stroke="#fff" stroke-width="2.5"/><text x="428" y="231" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">3</text></g>
+      <g class="badge b4"><circle cx="262" cy="394" r="13" fill="#222222" stroke="#fff" stroke-width="2.5"/><text x="262" y="399" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">4</text></g>
+      <g class="badge b5"><circle cx="18" cy="262" r="12" fill="#0e7c86" stroke="#fff" stroke-width="2.5"/><text x="18" y="267" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">5</text></g>
     </svg>
   </div>
-  <div class="card warn">
-    <h3>Wire it step by step</h3>
-    <ol>
-      <li><b>Start with everything off.</b> Leave the battery boxes switched off (or the batteries out) while you connect the wires. Turn power on only at the last step.</li>
-      <li><span class="wire-dot orange"></span><b>Orange wire = signal → micro:bit P0.</b> Clip one end of an alligator clip lead onto the servo’s orange wire, and clip the other end onto the big <b>P0</b> hole on the micro:bit edge. This wire carries the “turn now” signal — it does not power the servo.</li>
-      <li><span class="wire-dot red"></span><b>Red wire = power → 4×AAA pack positive (+).</b> Join the servo’s red wire to the positive (+) wire of the 4×AAA switched battery box. Four AAA batteries give 4.8–6V, which is what the SG90 needs. <b>Never connect the red wire to the micro:bit 3V pin</b> — 3V is too weak for a servo, and the voltage drop can restart the micro:bit or drop the Bluetooth link. Four rechargeable AAA batteries (1.2V each, 4.8V total) are a steady choice.</li>
-      <li><span class="wire-dot brown"></span><b>Brown wire = ground → battery pack negative (−) AND micro:bit GND.</b> This is the step people miss. The brown wire must join <b>both</b> places: clip it together with the battery pack’s negative (−) wire, then run a second alligator clip lead from that same join to the <b>GND</b> hole on the micro:bit edge. This shared connection is called a <b>common ground</b>. If the two grounds are not joined, the micro:bit and servo do not share a reference point and the signal will not work, even if every other wire looks right.</li>
-      <li><b>Power the micro:bit separately.</b> The micro:bit runs on its own 2×AAA battery holder from the kit (3V), plugged into the battery socket on the back of the board. So there are two battery packs: 2×AAA for the micro:bit, 4×AAA for the servo only.</li>
-      <li><b>Use alligator clips on P0 and GND.</b> The micro:bit edge is flat with big holes, and Dupont plugs do not grip the edge connector well — they slip off or wobble and lose contact. Alligator clips bite onto the P0 and GND holes and stay put. Make sure each clip touches only its own hole and does not touch the neighbouring pins.</li>
-      <li><b>Check, then switch on.</b> Orange → P0. Red → 4×AAA pack + (not 3V). Brown → pack − and GND, both joined. Then switch on the 4×AAA pack and the micro:bit’s 2×AAA holder, and test with buttons A and B before trying Bluetooth.</li>
-    </ol>
+  <div class="card wire-step-card" aria-live="polite">
+    <span class="wire-chip" id="wireChip">1 · ORANGE WIRE</span>
+    <h3 id="wireStepTitle">Orange wire → micro:bit P0</h3>
+    <div id="wireStepBody"></div>
+    <button class="btn show3d" id="wireShow3d" type="button">Show this wire in the exploded 3D model ↑</button>
   </div>
 </div>
-
 <h2><span class="no">05</span>Build the blocks</h2>
 <p class="sub">Both sides are drag-and-drop blocks — no typing code. Build them in order below. First test the servo with the A and B buttons, then connect the app. Also test Bluetooth early on a real iPhone or iPad, before you build the whole quiz.</p>
 <div class="blocks">
@@ -357,8 +449,8 @@ var PARTS = {
   microbit:{name:"micro:bit V2 board",tag:"Electronics · brain",use:"Receives Bluetooth commands, controls the servo, and shows locked / open on the LED screen. Buttons A and B test it by hand.",size:"52 × 43 × about 12mm (with buttons)",buy:"Already bought (2026-12-09)",price:"Bought · kit guide price HK$172–238"},
   servo:{name:"Tower Pro SG90 servo (180° positional)",tag:"Electronics · unlocks · already bought",use:"Turns 90 degrees when told, and its arm pushes the latch open. Orange signal wire to P0, red wire to its own 4×AAA pack, brown wire to the shared ground. Already bought — see the wiring steps below.",size:"23 × 12 × 29mm",buy:"Already bought (photo confirmed 2026-12-09 evening)",price:"Bought · guide price was about HK$15–25"},
   batt2:{name:"2×AAA battery box",tag:"Electronics · power",use:"Powers the micro:bit (3V), plugged into the socket on the back. Included in the Starter Kit.",size:"About 52 × 25 × 15mm",buy:"Included in the Starter Kit",price:"Included (with 2 AAA batteries)"},
-  batt4:{name:"4×AAA battery pack",tag:"Electronics · servo power",use:"Powers only the servo (4.8–6V). Do not power the servo from micro:bit 3V. Remember the shared ground.",size:"About 54 × 26 × 26mm (2×2)",buy:"Apliu Street / STEM shop + 4 AAA batteries",price:"About HK$35–65 (with batteries)"},
-  wires:{name:"Alligator clip leads",tag:"Electronics · wiring",use:"Orange wire to P0, brown wire to GND (shared ground), red and black wires to the battery pack. Alligator clips bite onto the P0 and GND edge holes and stay put; Dupont plugs do not grip the flat edge connector well.",size:"One pack, about 10 wires, about 30cm long",buy:"Still to get · Apliu Street / STEM shop",price:"About HK$20–35"},
+  batt4:{name:"4×AAA battery pack",tag:"Electronics · servo power",use:"Powers only the servo (4.8–6V). Red servo wire to the + terminal, brown servo wire to the − terminal, and an extra black lead from − to micro:bit GND. Do not power the servo from micro:bit 3V.",size:"About 54 × 26 × 26mm (2×2)",buy:"Apliu Street / STEM shop + 4 AAA batteries",price:"About HK$35–65 (with batteries)"},
+  wires:{name:"Alligator clip leads",tag:"Electronics · wiring",use:"Five connections, numbered 1–5 in the 3D model and in the wiring guide below: 1 orange SG90 wire to P0, 2 red SG90 wire to 4×AAA +, 3 brown SG90 wire to 4×AAA −, 4 extra black lead from 4×AAA − to micro:bit GND (common ground), 5 the 2×AAA holder plug into the micro:bit battery socket. Alligator clips bite onto the P0 and GND edge holes and stay put; Dupont plugs do not grip the flat edge connector well.",size:"One pack, about 10 wires, about 30cm long",buy:"Still to get · Apliu Street / STEM shop",price:"About HK$20–35"},
   front:{name:"Front case (3D printed)",tag:"Case",use:"The front of the box. The micro:bit sits on it, with the LED screen and A / B buttons showing.",size:"118 × 84 × 4mm (with edge)",buy:"Print at school (PETG)",price:"Filament cost depends on school"},
   back:{name:"Back case (3D printed)",tag:"Case",use:"The back and four walls, with screw posts inside to hold the front case.",size:"118 × 84 × 48mm deep",buy:"Print at school (PETG)",price:"Filament cost depends on school"},
   lid:{name:"Lid (3D printed)",tag:"Case",use:"Hinged lid on top. The latch holds its front edge; after unlocking it flips up.",size:"118 × 48 × 4mm with front lip",buy:"Print at school (PETG)",price:"Filament cost depends on school"},
@@ -390,7 +482,7 @@ document.getElementById('shop').innerHTML = shopHtml;
 var stage = document.getElementById('stage');
 var labelsBox = document.getElementById('labels');
 var renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.5));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -411,7 +503,7 @@ controls.maxPolarAngle = Math.PI * 0.62;
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8fb5b0, 0.85));
 var key = new THREE.DirectionalLight(0xffffff, 1.9);
 key.position.set(140, 220, 160); key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048);
+key.shadow.mapSize.set(1024, 1024);
 key.shadow.camera.left=-190; key.shadow.camera.right=190; key.shadow.camera.top=190; key.shadow.camera.bottom=-190;
 scene.add(key);
 var fill = new THREE.DirectionalLight(0xcfe8ff, 0.55); fill.position.set(-180, 60, -60); scene.add(fill);
@@ -512,9 +604,6 @@ var servoHorn;
   put(servoHorn, cyl(4,2.4,0xf5f5f5,0.4), 0,0,0);
   put(servoHorn, rbox(30,2,5,0xf5f5f5,0.4), -9,0,0);
   put(servoHorn, cyl(1.1,3,0x999999,0.35,0.8), -21,0,0);
-  g.add(tube([[8,-8,0],[16,-16,4],[14,-28,6]], 0xe4572e, 1.1));
-  g.add(tube([[10,-8,2],[19,-15,7],[17,-27,9]], 0xc22f2f, 1.1));
-  g.add(tube([[6,-8,-2],[13,-17,1],[11,-29,3]], 0x6b4a2f, 1.1));
   register('servo', g, [52,-2,14], [0,26,0]);
 })();
 
@@ -548,23 +637,104 @@ function aaa(parent,x,y,z){
   aaa(g,0,3.5,-6.5); aaa(g,0,3.5,6.5);
   put(g, box(12,6,9,0x111111,0.5), -19,-6,15);
   put(g, box(6,3,4,0xe4572e,0.5), -19,-2,15);
+  put(g, cyl(2.4,7,0xc22f2f,0.4), 12,2,15, Math.PI/2);
+  put(g, cyl(2.4,7,0x222222,0.4), 22,2,15, Math.PI/2);
   register('batt4', g, [34,-40,20], [0,14,0]);
 })();
 
+/* Dynamic wires: each tube is rebuilt from the real endpoints of the two
+   parts it joins, so wires stretch and stay connected when exploded. */
+var WIRES = [
+  {step:1, color:0xe4572e, css:'#e4572e', from:['servo',-6,-11,2],  to:['microbit',-20,-19,3], lift:34, sag:4,  fromOff:[0,-8,10],  toOff:[0,-7,14],  badgeT:0.42, fromLabel:'SG90', fromDx:36, fromDy:-12, toLabel:'P0', toDx:-8, toDy:-4},
+  {step:2, color:0xc22f2f, css:'#c22f2f', from:['servo',0,-11,4],   to:['batt4',12,2,18],      lift:24, sag:0,  fromOff:[0,-8,10],  toOff:[0,5,12],   badgeT:0.5,  toLabel:'4\u00d7AAA +', toDx:-34, toDy:4},
+  {step:3, color:0x6b4a2f, css:'#6b4a2f', from:['servo',6,-11,2],   to:['batt4',22,2,18],      lift:24, sag:0,  fromOff:[0,-8,10],  toOff:[0,5,12],   badgeT:0.5,  toLabel:'4\u00d7AAA \u2212', toDx:34, toDy:4},
+  {step:4, color:0x222222, css:'#222222', from:['batt4',22,2,19],   to:['microbit',16,-19,3],  lift:30, sag:6,  fromOff:[0,3,14],   toOff:[0,-7,14],  badgeT:0.38, toLabel:'GND', toDx:10, toDy:-4},
+  {step:5, color:0x0e7c86, css:'#0e7c86', from:['batt2',16,6,12],   to:['microbit',12,20,-1],  lift:20, sag:0,  fromOff:[-26,4,14], toOff:[-14,10,12], badgeT:0.32, sideX:-52, fromLabel:'2\u00d7AAA plug', fromDx:-30, fromDy:10, toLabel:'battery socket', toDx:0, toDy:-6}
+];
+var wireStep = 1, wireSynced = false, wireDirty = true, lastWireExplode = -1;
 (function(){
   var g = new THREE.Group();
-  g.add(tube([[30,-16,12],[6,-6,16],[-16,2,18],[-30,-2,20]], 0xe4572e));
-  g.add(tube([[34,-24,12],[30,-30,14],[28,-33,13]], 0xc22f2f));
-  g.add(tube([[26,-22,10],[2,-30,16],[-24,-24,16],[-34,-8,19]], 0x6b4a2f));
-  g.add(tube([[-28,-8,10],[-34,6,16],[-38,14,19]], 0xc22f2f));
-  g.add(tube([[-20,-8,8],[-26,4,15],[-30,12,18]], 0x222222));
-  [[-30,-2,21,0xe4572e],[-34,-8,20,0x6b4a2f]].forEach(function(p){
-    var clip = put(g, rbox(4,9,3,p[3],0.45), p[0],p[1],p[2]);
-    clip.rotation.z = 0.5;
-    put(g, box(1.6,6,1.6,0xd8d8d8,0.3,0.9), p[0]+2.4,p[1]+4.5,p[2]);
+  WIRES.forEach(function(w){
+    w.mat = new THREE.MeshStandardMaterial({color:w.color, roughness:0.45, metalness:0,
+      transparent:true, opacity:1, emissive:w.color, emissiveIntensity:0.08, depthTest:false});
+    w.mesh = new THREE.Mesh(new THREE.BufferGeometry(), w.mat);
+    w.mesh.castShadow = true;
+    w.mesh.renderOrder = 10;
+    w.mesh.userData.isWire = true;
+    g.add(w.mesh);
+    w.markers = [0,1].map(function(){
+      var mk = new THREE.Mesh(new THREE.SphereGeometry(2.7,16,16), w.mat);
+      mk.renderOrder = 11;
+      mk.userData.isWire = true;
+      g.add(mk); return mk;
+    });
+    w.aPos = new THREE.Vector3(); w.bPos = new THREE.Vector3(); w.midPos = new THREE.Vector3();
+    w.badgeEl = document.createElement('div');
+    w.badgeEl.className = 'lbl wire-badge';
+    w.badgeEl.textContent = String(w.step);
+    w.badgeEl.style.background = w.css;
+    labelsBox.appendChild(w.badgeEl);
+    w.labelEl = document.createElement('div');
+    w.labelEl.className = 'lbl wire-lbl';
+    w.labelEl.textContent = w.toLabel;
+    labelsBox.appendChild(w.labelEl);
+    if(w.fromLabel){
+      w.fromLabelEl = document.createElement('div');
+      w.fromLabelEl.className = 'lbl wire-lbl';
+      w.fromLabelEl.textContent = w.fromLabel;
+      labelsBox.appendChild(w.fromLabelEl);
+    }
   });
-  register('wires', g, [-6,-16,52], [-4,-20,16]);
+  register('wires', g, [0,0,0], [-4,-20,16]);
 })();
+function wireEndpoint(spec, out){
+  out.copy(parts[spec[0]].group.position);
+  out.x += spec[1]; out.y += spec[2]; out.z += spec[3];
+  return out;
+}
+function updateWires(){
+  WIRES.forEach(function(w){
+    wireEndpoint(w.from, w.aPos);
+    wireEndpoint(w.to, w.bPos);
+    var a = w.aPos, b = w.bPos;
+    var p1 = a.clone(); p1.x += w.fromOff[0]; p1.y += w.fromOff[1]; p1.z += w.fromOff[2];
+    var p2 = b.clone(); p2.x += w.toOff[0]; p2.y += w.toOff[1]; p2.z += w.toOff[2];
+    var mid = a.clone().add(b).multiplyScalar(0.5);
+    mid.z += w.lift; mid.y -= w.sag; mid.x += (w.sideX || 0);
+    var curve = new THREE.CatmullRomCurve3([a.clone(), p1, mid, p2, b.clone()]);
+    var active = !wireSynced || wireStep === 6 || wireStep === w.step;
+    w.active = active;
+    var radius = (wireSynced && wireStep === w.step) ? 2.15 : 1.35;
+    var old = w.mesh.geometry;
+    w.mesh.geometry = new THREE.TubeGeometry(curve, 36, radius, 8);
+    if(old) old.dispose();
+    w.midPos.copy(curve.getPoint(w.badgeT || 0.5));
+    w.markers[0].position.copy(a);
+    w.markers[1].position.copy(b);
+    var markerScale = (wireSynced && wireStep === w.step) ? 1.45 : 1;
+    w.markers[0].scale.setScalar(markerScale);
+    w.markers[1].scale.setScalar(markerScale);
+    w.mat.opacity = active ? 1 : 0.14;
+    w.mat.emissiveIntensity = (wireSynced && wireStep === w.step) ? 0.55 : 0.08;
+    w.shown = parts[w.from[0]].group.visible && parts[w.to[0]].group.visible;
+    w.mesh.visible = w.shown;
+    w.markers[0].visible = w.shown;
+    w.markers[1].visible = w.shown;
+    w.badgeEl.style.opacity = active ? '1' : '0.25';
+    w.labelEl.style.opacity = active ? '1' : '0.3';
+    if(w.fromLabelEl) w.fromLabelEl.style.opacity = active ? '1' : '0.3';
+  });
+  wireDirty = false;
+}
+window.setWireHighlight = function(step){
+  wireStep = step;
+  wireSynced = true;
+  wireDirty = true;
+  if(explodeTarget < 0.65){
+    explodeTarget = 0.7;
+    explodeBtn.textContent = 'Put together';
+  }
+};
 
 (function(){
   var g = new THREE.Group();
@@ -596,7 +766,11 @@ var ledMeshes = [];
   ctx.strokeStyle = '#f2b544'; ctx.lineWidth = 7;
   ctx.beginPath(); ctx.arc(260,52,30,0,Math.PI*2); ctx.stroke();
   ctx.fillStyle = '#f2b544'; ctx.font='900 30px sans-serif'; ctx.textAlign='center';
-  ctx.fillText('micro:bit', 260, 396);
+  ctx.fillText('micro:bit', 260, 368);
+  ctx.font='900 27px sans-serif';
+  ctx.fillStyle = '#ffb59d'; ctx.fillText('P0', 60, 416);
+  ctx.fillStyle = '#8a8f98'; ctx.fillText('3V', 340, 416);
+  ctx.fillStyle = '#ffffff'; ctx.fillText('GND', 420, 416);
   ctx.font='900 34px sans-serif'; ctx.fillStyle='#ffffff';
   ctx.fillText('A', 42, 250); ctx.fillText('B', 478, 250);
   ctx.fillStyle = '#8a8f98';
@@ -715,7 +889,7 @@ Object.keys(PARTS).forEach(function(id){
 function clearHighlight(){
   Object.keys(parts).forEach(function(id){
     parts[id].group.traverse(function(o){
-      if(o.isMesh && o.material && o.material.emissive && o.userData._em != null){
+      if(o.isMesh && !o.userData.isWire && o.material && o.material.emissive && o.userData._em != null){
         o.material.emissive.setHex(o.userData._em);
         o.material.emissiveIntensity = o.userData._emi;
       }
@@ -725,7 +899,7 @@ function clearHighlight(){
 function select(id, doHighlight){
   clearHighlight();
   if(doHighlight !== false) parts[id].group.traverse(function(o){
-    if(o.isMesh && o.material && o.material.emissive && !o.material.transparent){
+    if(o.isMesh && !o.userData.isWire && o.material && o.material.emissive && !o.material.transparent){
       if(o.userData._em == null){ o.userData._em = o.material.emissive.getHex(); o.userData._emi = o.material.emissiveIntensity; }
       o.material.emissive.setHex(0xe4572e);
       o.material.emissiveIntensity = Math.max(o.userData._emi, 0.22);
@@ -803,14 +977,19 @@ window.addEventListener('resize', resize);
 resize();
 if (stage.clientWidth < 560){ camera.position.copy(HOME_POS).multiplyScalar(1.5); }
 
+var stageVisible = true;
+if(window.IntersectionObserver){
+  new IntersectionObserver(function(entries){ stageVisible = entries[0].isIntersecting; },
+    {rootMargin:'120px'}).observe(stage);
+}
 var v = new THREE.Vector3();
-function placeLabel(el, worldPos, visible){
+function placeLabel(el, worldPos, visible, dx, dy){
   if(!visible){ el.style.display='none'; return; }
   v.copy(worldPos).project(camera);
   if(v.z > 1 || v.x < -1.05 || v.x > 1.05 || v.y < -1.05 || v.y > 1.05){ el.style.display='none'; return; }
   el.style.display='block';
-  el.style.left = ((v.x*0.5+0.5)*stage.clientWidth) + 'px';
-  el.style.top = ((-v.y*0.5+0.5)*stage.clientHeight) + 'px';
+  el.style.left = ((v.x*0.5+0.5)*stage.clientWidth + (dx || 0)) + 'px';
+  el.style.top = ((-v.y*0.5+0.5)*stage.clientHeight + (dy || 0)) + 'px';
 }
 var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function animate(){
@@ -831,11 +1010,16 @@ function animate(){
   latchGroup.rotation.z = unlockCur * 0.5;
   latchGroup.position.x = parts.latch.base.x + parts.latch.explode.x*explodeCur + unlockCur*7;
   setLeds(unlockCur > 0.5);
+  if(wireDirty || Math.abs(explodeCur - lastWireExplode) > 0.0005){
+    updateWires();
+    lastWireExplode = explodeCur;
+  }
 
   if(document.activeElement !== range){
     range.value = Math.round(explodeCur*100);
     out.textContent = Math.round(explodeCur*100) + '%';
   }
+  if(!stageVisible) return;
   controls.update();
   renderer.render(scene, camera);
 
@@ -850,8 +1034,103 @@ function animate(){
     placeLabel(labelEls[id], wp, showLabels && p.group.visible);
   });
   dimLabels.forEach(function(d,i){ placeLabel(dimEls[i], d.pos, dims.visible); });
+  var wiresVisible = parts.wires.group.visible;
+  /* Endpoint labels belong to the wiring (exploded / highlighted) view;
+     assembled, the internal endpoints cluster and labels only clutter. */
+  var wireLabelsOn = wiresVisible && (explodeCur > 0.12 || wireSynced);
+  WIRES.forEach(function(w){
+    var on = wireLabelsOn && w.shown && w.active;
+    placeLabel(w.badgeEl, w.midPos, on);
+    placeLabel(w.labelEl, w.bPos, on, w.toDx, w.toDy);
+    if(w.fromLabelEl) placeLabel(w.fromLabelEl, w.aPos, on, w.fromDx, w.fromDy);
+  });
 }
 animate();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var STEPS = [
+  {chip:'1 \u00b7 ORANGE WIRE', color:'#e4572e', nav:'Orange wire \u2192 P0', title:'Orange wire \u2192 micro:bit P0',
+   from:'SG90 servo \u2014 the <b>orange</b> wire', to:'micro:bit <b>P0</b> hole (big hole, bottom-left of the board)',
+   how:'Clip one end of an alligator clip lead onto the metal end of the orange wire. Clip the other end onto the <b>P0</b> hole so the teeth bite the gold ring around it. This wire only carries the \u201cturn now\u201d signal \u2014 it does not power the servo.',
+   check:'The clip touches <b>P0 only</b> and does not touch the pin next to it.'},
+  {chip:'2 \u00b7 RED WIRE', color:'#c22f2f', nav:'Red wire \u2192 4\u00d7AAA +', title:'Red wire \u2192 4\u00d7AAA pack +',
+   from:'SG90 servo \u2014 the <b>red</b> wire', to:'4\u00d7AAA battery pack <b>+</b> (positive) terminal',
+   how:'Join the red wire to the pack\u2019s <b>+</b> lead with an alligator clip, metal to metal. Four AAA batteries give 4.8\u20136V, which is what the SG90 needs. Four rechargeable AAA batteries (1.2V each, 4.8V total) are a steady choice.',
+   warn:'NEVER connect the red wire to the micro:bit 3V pin (marked \u2715 in the diagram). 3V is too weak for a servo, and the voltage drop can restart the micro:bit or drop the Bluetooth link.',
+   check:'Red goes to the terminal marked <b>+</b> \u2014 not to \u2212, and not to the micro:bit.'},
+  {chip:'3 \u00b7 BROWN WIRE', color:'#6b4a2f', nav:'Brown wire \u2192 4\u00d7AAA \u2212', title:'Brown wire \u2192 4\u00d7AAA pack \u2212',
+   from:'SG90 servo \u2014 the <b>brown</b> wire', to:'4\u00d7AAA battery pack <b>\u2212</b> (negative) terminal',
+   how:'Clip the brown wire together with the pack\u2019s <b>\u2212</b> lead, metal to metal. Leave room at this same join \u2014 the next step clips one more lead onto this exact point.',
+   check:'Brown wire and pack <b>\u2212</b> are firmly joined and cannot slip apart.'},
+  {chip:'4 \u00b7 EXTRA BLACK LEAD', color:'#222222', nav:'Black lead: pack \u2212 \u2192 GND', title:'Extra black lead: pack \u2212 \u2192 micro:bit GND',
+   from:'4\u00d7AAA pack <b>\u2212</b> \u2014 the same join as the brown wire (step 3)', to:'micro:bit <b>GND</b> hole (big hole, bottom-right of the board)',
+   how:'This is a <b>separate extra alligator lead</b> \u2014 it is not one of the servo\u2019s three wires. Clip one end onto the pack <b>\u2212</b> join from step 3, and clip the other end onto the <b>GND</b> hole. This joins the two grounds together, called a <b>common ground</b>.',
+   warn:'This is the step people miss. Without it, the micro:bit and servo share no reference point and the signal will not work, even if every other wire looks right.',
+   check:'Pack <b>\u2212</b>, brown wire and micro:bit <b>GND</b> are all connected together. The GND clip touches GND only.'},
+  {chip:'5 \u00b7 2\u00d7AAA HOLDER', color:'#0e7c86', nav:'2\u00d7AAA plug \u2192 battery socket', title:'2\u00d7AAA holder \u2192 micro:bit battery socket',
+   from:'2\u00d7AAA battery holder (from the kit) \u2014 its white plug', to:'Battery socket on the <b>back</b> of the micro:bit',
+   how:'Push the white plug into the socket on the back of the board until it clicks in. The micro:bit has its own power: 2\u00d7AAA (3V) for the micro:bit, 4\u00d7AAA for the servo only. Keep the two packs separate.',
+   check:'Plug is fully in. Nothing from the 2\u00d7AAA holder connects to the servo or the 4\u00d7AAA pack.'},
+  {chip:'6 \u00b7 FINAL CHECK', color:'#2e8b57', nav:'Final check, then switch on', title:'Final check, then switch on',
+   list:['<b>1</b> Orange wire \u2192 micro:bit <b>P0</b>','<b>2</b> Red wire \u2192 4\u00d7AAA pack <b>+</b>','<b>3</b> Brown wire \u2192 4\u00d7AAA pack <b>\u2212</b>','<b>4</b> Extra black lead: pack <b>\u2212</b> \u2192 micro:bit <b>GND</b>','<b>5</b> 2\u00d7AAA plug in the micro:bit battery socket','<b>Nothing</b> touches the micro:bit <b>3V</b> pin (\u2715)'],
+   how:'When every line above is true, switch <b>on</b> the 4\u00d7AAA pack and the micro:bit\u2019s 2\u00d7AAA holder. Test with buttons <b>A</b> and <b>B</b> first, before trying Bluetooth.',
+   check:'The servo turns and the LED screen changes. If it does not move, switch both packs <b>off</b> and re-check step 4 (common ground) first.'}
+];
+var cur = 1;
+var svg = document.getElementById('wireSvg');
+var prev = document.getElementById('wirePrev'), next = document.getElementById('wireNext');
+var count = document.getElementById('wireCount'), navTitle = document.getElementById('wireNavTitle');
+var chip = document.getElementById('wireChip'), title = document.getElementById('wireStepTitle');
+var body = document.getElementById('wireStepBody');
+var nums = document.getElementById('wireNums');
+var numBtns = STEPS.map(function(st, i){
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'wire-num';
+  b.textContent = i === 5 ? '\u2713' : String(i + 1);
+  b.style.background = st.color; b.style.color = '#fff';
+  b.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + st.nav);
+  b.addEventListener('click', function(){ show(i + 1, true); });
+  nums.appendChild(b);
+  return b;
+});
+function show(n, sync3d){
+  cur = Math.max(1, Math.min(6, n));
+  var st = STEPS[cur - 1];
+  svg.setAttribute('data-step', String(cur));
+  count.textContent = 'STEP ' + cur + ' OF 6';
+  navTitle.textContent = st.nav;
+  chip.textContent = st.chip;
+  chip.style.background = st.color;
+  title.textContent = st.title;
+  var html = '';
+  if(st.list){
+    html += '<ul class="wire-checklist">' + st.list.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
+  } else {
+    html += '<dl class="ft"><dt>FROM</dt><dd>' + st.from + '</dd><dt class="to">TO</dt><dd>' + st.to + '</dd></dl>';
+  }
+  html += '<p class="wire-how"><b>How:</b> ' + st.how + '</p>';
+  if(st.warn) html += '<p class="wire-warn">' + st.warn + '</p>';
+  html += '<p class="wire-check"><b>Check:</b> ' + st.check + '</p>';
+  body.innerHTML = html;
+  prev.disabled = cur === 1;
+  next.disabled = cur === 6;
+  next.textContent = cur === 6 ? 'Done \u2713' : 'Next \u2192';
+  numBtns.forEach(function(b, i){
+    if(i === cur - 1) b.setAttribute('aria-current', 'true');
+    else b.removeAttribute('aria-current');
+  });
+  if(sync3d && window.setWireHighlight) window.setWireHighlight(cur);
+}
+prev.addEventListener('click', function(){ show(cur - 1, true); });
+next.addEventListener('click', function(){ show(cur + 1, true); });
+document.getElementById('wireShow3d').addEventListener('click', function(){
+  if(window.setWireHighlight) window.setWireHighlight(cur);
+  document.getElementById('stage').scrollIntoView({behavior:'smooth', block:'center'});
+});
+show(1, false);
 })();
 </script>
 </body>
